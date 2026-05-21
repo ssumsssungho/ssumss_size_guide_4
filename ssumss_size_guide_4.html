@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSUMSS 사이즈 추천</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --orange: #E85C1A;
+    --orange-light: #FF7A3D;
+    --gray-100: #f5f5f5;
+    --gray-200: #e8e8e8;
+    --gray-400: #aaaaaa;
+    --gray-600: #555555;
+    --gray-800: #222222;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── WRAPPER ── */
+  .ssumss-widget {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+  }
+
+  /* ── HEADER ── */
+  .sw-header {
+    background: var(--black);
+    padding: 1.5rem 1.5rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .sw-header::after {
+    content: 'SIZE';
+    position: absolute;
+    right: -10px;
+    top: -12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 4px;
+    user-select: none;
+  }
+  .sw-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .sw-brand span {
+    color: var(--orange);
+  }
+  .sw-header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ── STEP INDICATOR ── */
+  .sw-steps {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem 0;
+    gap: 0;
+  }
+  .sw-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--gray-400);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .sw-step.active { color: var(--black); }
+  .sw-step.done { color: var(--orange); }
+  .sw-step-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sw-step.done .sw-step-num {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+  .sw-step-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+    margin: 0 8px;
+  }
+
+  /* ── SECTION ── */
+  .sw-section {
+    padding: 1.25rem 1.5rem 0;
+  }
+  .sw-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── INPUT ROW ── */
+  .sw-input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sw-field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-600);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .sw-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .sw-field input:focus {
+    outline: none;
+    border-color: var(--black);
+  }
+  .sw-field input::placeholder { color: var(--gray-400); font-weight: 300; }
+
+  /* ── BODY TYPE ── */
+  .sw-bt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .sw-bt {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--white);
+    user-select: none;
+  }
+  .sw-bt:hover { border-color: var(--gray-400); }
+  .sw-bt.sel {
+    border-color: var(--black);
+    background: var(--black);
+  }
+  .sw-bt-icon { font-size: 22px; margin-bottom: 4px; }
+  .sw-bt-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+  }
+  .sw-bt.sel .sw-bt-name { color: var(--white); }
+  .sw-bt-adj {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 2px;
+    display: block;
+  }
+  .sw-bt.sel .sw-bt-adj { color: var(--orange-light); }
+
+  /* ── OUTDOOR TOGGLE ── */
+  .sw-outdoor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sw-outdoor-text { flex: 1; }
+  .sw-outdoor-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+  }
+  .sw-outdoor-desc {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+  .sw-toggle {
+    width: 44px; height: 26px;
+    border-radius: 13px;
+    background: var(--gray-200);
+    position: relative;
+    transition: background 0.22s;
+    flex-shrink: 0;
+  }
+  .sw-toggle.on { background: var(--black); }
+  .sw-toggle-dot {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: transform 0.22s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .sw-toggle.on .sw-toggle-dot { transform: translateX(18px); }
+
+  /* ── USE TYPE (수영 숙련도) ── */
+  .sw-use-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .sw-use {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 14px 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--white);
+    user-select: none;
+    position: relative;
+  }
+  .sw-use:hover { border-color: var(--gray-400); }
+  .sw-use.sel {
+    border-color: var(--orange);
+    background: #fff5f0;
+  }
+  .sw-use-icon { font-size: 26px; margin-bottom: 6px; line-height: 1; }
+  .sw-use-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+    line-height: 1.3;
+  }
+  .sw-use.sel .sw-use-name { color: var(--orange); }
+  .sw-use-desc {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 3px;
+    display: block;
+    line-height: 1.4;
+  }
+
+  /* ── FIT NOTICE ── */
+  .sw-fit-notice {
+    margin: 1rem 1.5rem 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1.5px solid #d4edda;
+  }
+  .sw-fit-header {
+    background: #1a7a3a;
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sw-fit-body {
+    background: #f0faf4;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1a5c30;
+  }
+  .sw-fit-body strong { font-weight: 700; color: #0f4a25; }
+
+  /* ── UPSIZE NOTICE ── */
+  .sw-upsize {
+    margin: 0.75rem 1.5rem 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 2px solid var(--orange);
+  }
+  .sw-upsize-header {
+    background: var(--orange);
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sw-upsize-body {
+    background: #fff8f5;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #7a2a00;
+  }
+  .sw-upsize-body strong { font-weight: 700; color: var(--orange); }
+
+  /* ── CTA BUTTON ── */
+  .sw-cta-wrap {
+    padding: 1.25rem 1.5rem 0;
+  }
+  .sw-cta {
+    width: 100%;
+    padding: 15px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.1s;
+    text-transform: uppercase;
+    -webkit-appearance: none;
+  }
+  .sw-cta:hover { background: var(--gray-800); }
+  .sw-cta:active { transform: scale(0.98); }
+
+  /* ── DIVIDER ── */
+  .sw-divider {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 1.5rem 1.5rem 0;
+  }
+
+  /* ── RESULT ── */
+  .sw-result { display: none; }
+
+  /* ── MODEL TABS ── */
+  .sw-model-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 1.25rem 1.5rem 0;
+  }
+  .sw-mtab {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 12px 6px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--white);
+    user-select: none;
+    position: relative;
+  }
+  .sw-mtab:hover { border-color: var(--gray-600); }
+  .sw-mtab.active {
+    border-color: var(--black);
+    background: var(--black);
+  }
+  .sw-mtab.active .sw-mt-name { color: var(--white); }
+  .sw-mtab.active .sw-mt-lv { color: rgba(255,255,255,0.5); }
+  .sw-mtab.rec { border-color: var(--orange); border-width: 2px; }
+  .sw-mtab.active.rec { background: var(--orange); border-color: var(--orange); }
+  .sw-mt-badge {
+    position: absolute;
+    top: -9px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--orange);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .sw-mtab.active.rec .sw-mt-badge { background: var(--black); }
+  .sw-mt-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--black);
+    line-height: 1;
+  }
+  .sw-mt-lv {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  /* ── SIZE HERO ── */
+  .sw-size-hero {
+    margin: 1rem 1.5rem 0;
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .sh-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.25rem;
+  }
+  .sh-left { flex: 1; }
+  .sh-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+  .sh-kg {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--black);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .sh-kg span {
+    font-size: 28px;
+    color: var(--gray-600);
+    margin-left: 2px;
+  }
+  .sh-sub {
+    font-size: 11px;
+    color: var(--gray-600);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .sh-right { text-align: right; }
+  .sh-calc {
+    font-size: 11px;
+    color: var(--gray-400);
+    line-height: 1.7;
+  }
+  .sh-calc strong { color: var(--orange); font-weight: 700; }
+
+  /* 히어로 내 부력 수위 */
+  .sh-buoy {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .sh-buoy-item {
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid var(--gray-200);
+    transition: background 0.18s;
+  }
+  .sh-buoy-item:last-child { border-right: none; }
+  .sh-buoy-item.current { background: var(--black); }
+  .sh-buoy-model {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .sh-buoy-item.current .sh-buoy-model { color: var(--orange-light); }
+  .sh-buoy-level {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-600);
+    display: block;
+  }
+  .sh-buoy-item.current .sh-buoy-level { color: rgba(255,255,255,0.9); }
+  .sh-buoy-desc {
+    font-size: 10px;
+    color: var(--gray-400);
+    display: block;
+    margin-top: 1px;
+  }
+  .sh-buoy-item.current .sh-buoy-desc { color: rgba(255,255,255,0.45); }
+
+  /* ── SPEC GRID ── */
+  .sw-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 1rem 1.5rem 0;
+  }
+  .sw-spec {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .sw-spec-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sw-spec-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--black);
+    line-height: 1;
+  }
+  .sw-spec-unit {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+
+  /* ── BUOYANCY VISUAL ── */
+  .sw-buoy {
+    margin: 1rem 1.5rem 0;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .sw-buoy-header {
+    padding: 8px 12px;
+    background: var(--gray-100);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+  .sw-buoy-body {
+    display: flex;
+    align-items: stretch;
+    height: 70px;
+  }
+  .sw-buoy-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--gray-400);
+    border-right: 1px solid var(--gray-200);
+    padding: 8px 4px;
+    transition: background 0.2s;
+  }
+  .sw-buoy-item:last-child { border-right: none; }
+  .sw-buoy-item.current {
+    background: var(--black);
+    color: var(--white);
+  }
+  .sw-buoy-state {
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .sw-buoy-item.current .sw-buoy-state { color: var(--orange-light); }
+
+  /* ── MODEL TIP ── */
+  .sw-model-tip {
+    margin: 1rem 1.5rem 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--orange);
+    background: #fff5f0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--gray-800);
+  }
+
+  /* ── ZIP TIP ── */
+  .sw-zip-tip {
+    margin: 0.75rem 1.5rem 0;
+    padding: 12px 14px;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--gray-600);
+    display: none;
+  }
+  .sw-zip-tip strong { color: var(--black); }
+
+  /* ── HOW TO ── */
+  .sw-howto {
+    margin: 0.75rem 1.5rem 0;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--gray-600);
+  }
+  .sw-howto strong { color: var(--orange); font-weight: 700; }
+
+  /* ── RESET ── */
+  .sw-reset-wrap {
+    padding: 1.25rem 1.5rem 0;
+    text-align: center;
+  }
+  .sw-reset {
+    font-size: 12px;
+    color: var(--gray-400);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sw-reset:hover { color: var(--black); }
+
+  /* ── FADE IN ── */
+  @keyframes swFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .sw-result.visible {
+    display: block;
+    animation: swFadeUp 0.35s ease both;
+  }
+</style>
+</head>
+<body>
+
+<div class="ssumss-widget">
+
+  <!-- HEADER -->
+  <div class="sw-header">
+    <div class="sw-brand">SSUMSS <span>·</span> SIZE GUIDE</div>
+    <div class="sw-header-sub">아쿠아 베스트 · 사이즈 &amp; 모델 추천</div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="sw-steps">
+    <div class="sw-step active" id="step1"><div class="sw-step-num">1</div> 신체 입력</div>
+    <div class="sw-step-line"></div>
+    <div class="sw-step" id="step2"><div class="sw-step-num">2</div> 체형 선택</div>
+    <div class="sw-step-line"></div>
+    <div class="sw-step" id="step3"><div class="sw-step-num">3</div> 활동 선택</div>
+    <div class="sw-step-line"></div>
+    <div class="sw-step" id="step4"><div class="sw-step-num">4</div> 추천 결과</div>
+  </div>
+
+  <!-- SECTION 1: 신체 정보 -->
+  <div class="sw-section">
+    <div class="sw-section-label">신체 정보</div>
+    <div class="sw-input-row">
+      <div class="sw-field">
+        <label>키 (cm)</label>
+        <input type="number" id="sw-height" placeholder="예: 170" min="100" max="220" inputmode="numeric">
+      </div>
+      <div class="sw-field">
+        <label>몸무게 (kg)</label>
+        <input type="number" id="sw-weight" placeholder="예: 65" min="30" max="150" inputmode="numeric">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 체형 -->
+  <div class="sw-section">
+    <div class="sw-section-label">내 체형</div>
+    <div class="sw-bt-grid">
+      <div class="sw-bt sel" data-bt="slim" onclick="selBT(this)">
+        <div class="sw-bt-icon">🧍</div>
+        <span class="sw-bt-name">마른 체형</span>
+        <span class="sw-bt-adj">기준 그대로</span>
+      </div>
+      <div class="sw-bt" data-bt="normal" onclick="selBT(this)">
+        <div class="sw-bt-icon">🙆</div>
+        <span class="sw-bt-name">표준 체형</span>
+        <span class="sw-bt-adj">+5kg 적용</span>
+      </div>
+      <div class="sw-bt" data-bt="muscular" onclick="selBT(this)">
+        <div class="sw-bt-icon">💪</div>
+        <span class="sw-bt-name">비만/상체발달</span>
+        <span class="sw-bt-adj">+10kg 적용</span>
+      </div>
+    </div>
+    <div class="sw-outdoor" onclick="toggleOutdoor()">
+      <div class="sw-outdoor-text">
+        <div class="sw-outdoor-name">주로 물 밖에서 사용</div>
+        <div class="sw-outdoor-desc">체험·관람 등 수상 외 활동 → +10kg 추가 적용</div>
+      </div>
+      <div class="sw-toggle" id="sw-outdoor-toggle">
+        <div class="sw-toggle-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: 수영 숙련도 -->
+  <div class="sw-section">
+    <div class="sw-section-label">나의 수영 실력은?</div>
+    <div class="sw-use-grid">
+      <div class="sw-use sel" data-use="park" onclick="selUse(this)">
+        <div class="sw-use-icon">🐡</div>
+        <span class="sw-use-name">겁쟁이<br>복어</span>
+        <span class="sw-use-desc">물 보면 빵빵해짐<br>초급 / 물 무서워요</span>
+      </div>
+      <div class="sw-use" data-use="wake" onclick="selUse(this)">
+        <div class="sw-use-icon">🐬</div>
+        <span class="sw-use-name">신난<br>돌고래</span>
+        <span class="sw-use-desc">물이 좀 친해짐<br>중급 / 즐길 줄 알아요</span>
+      </div>
+      <div class="sw-use" data-use="pro" onclick="selUse(this)">
+        <div class="sw-use-icon">🦈</div>
+        <span class="sw-use-name">무적<br>상어</span>
+        <span class="sw-use-desc">물이 내 집<br>상급 / 전문가 수준</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="sw-cta-wrap">
+    <button class="sw-cta" onclick="recommend()">사이즈 추천받기</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="sw-result" id="sw-result">
+    <div class="sw-divider"></div>
+
+    <!-- MODEL TABS -->
+    <div class="sw-model-tabs" id="sw-model-tabs">
+      <div class="sw-mtab" data-m="boost" onclick="switchModel('boost')">
+        <div class="sw-mt-name">BOOST</div>
+        <div class="sw-mt-lv">초급자</div>
+      </div>
+      <div class="sw-mtab" data-m="active" onclick="switchModel('active')">
+        <div class="sw-mt-name">ACTIVE</div>
+        <div class="sw-mt-lv">중급자</div>
+      </div>
+      <div class="sw-mtab" data-m="pro" onclick="switchModel('pro')">
+        <div class="sw-mt-name">PRO</div>
+        <div class="sw-mt-lv">전문가</div>
+      </div>
+    </div>
+
+    <!-- SIZE HERO (부력 수위 통합) -->
+    <div class="sw-size-hero">
+      <div class="sh-top">
+        <div class="sh-left">
+          <div class="sh-label" id="sh-label">추천 사이즈</div>
+          <div class="sh-kg" id="sh-kg">—<span>kg</span></div>
+          <div class="sh-sub" id="sh-sub">—</div>
+        </div>
+        <div class="sh-right">
+          <div class="sh-calc" id="sh-calc">—</div>
+        </div>
+      </div>
+      <div style="padding:6px 1.5rem 5px;background:var(--gray-100);">
+        <span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-400)">부력 수위 비교</span>
+      </div>
+      <div class="sh-buoy">
+        <div class="sh-buoy-item" id="buoy-boost">
+          <span class="sh-buoy-model">BOOST</span>
+          <span class="sh-buoy-level">어깨 높이</span>
+          <span class="sh-buoy-desc">초급자</span>
+        </div>
+        <div class="sh-buoy-item" id="buoy-active">
+          <span class="sh-buoy-model">ACTIVE</span>
+          <span class="sh-buoy-level">목 높이</span>
+          <span class="sh-buoy-desc">중급자</span>
+        </div>
+        <div class="sh-buoy-item" id="buoy-pro">
+          <span class="sh-buoy-model">PRO</span>
+          <span class="sh-buoy-level">턱 높이</span>
+          <span class="sh-buoy-desc">전문가</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPEC GRID -->
+    <div class="sw-spec-grid">
+      <div class="sw-spec">
+        <div class="sw-spec-label">가슴</div>
+        <div class="sw-spec-val" id="sp-chest">—</div>
+        <div class="sw-spec-unit">cm</div>
+      </div>
+      <div class="sw-spec">
+        <div class="sw-spec-label">밑단</div>
+        <div class="sw-spec-val" id="sp-hem">—</div>
+        <div class="sw-spec-unit">cm</div>
+      </div>
+      <div class="sw-spec">
+        <div class="sw-spec-label">길이</div>
+        <div class="sw-spec-val" id="sp-len">—</div>
+        <div class="sw-spec-unit">cm</div>
+      </div>
+      <div class="sw-spec">
+        <div class="sw-spec-label">중량</div>
+        <div class="sw-spec-val" id="sp-wt">—</div>
+        <div class="sw-spec-unit">g</div>
+      </div>
+    </div>
+
+    <!-- MODEL TIP -->
+    <div class="sw-model-tip" id="sw-model-tip">—</div>
+
+    <!-- FIT NOTICE -->
+    <div class="sw-fit-notice">
+      <div class="sw-fit-header">✅ 사이즈 핏 안내</div>
+      <div class="sw-fit-body">
+        추천 사이즈는 <strong>착용 시 몸에 딱 맞게</strong> 설계되어 있습니다.<br>
+        처음엔 조금 타이트하게 느껴질 수 있지만, <strong>물에 들어가면 소재가 자연스럽게 체형에 맞춰지며</strong> 훨씬 편안한 착용감을 경험하게 됩니다. 걱정 말고 입어보세요! 🌊
+      </div>
+    </div>
+
+    <!-- UPSIZE NOTICE -->
+    <div class="sw-upsize">
+      <div class="sw-upsize-header">⬆️ 여유있는 핏을 원하신다면?</div>
+      <div class="sw-upsize-body" id="sw-upsize-body">
+        딱 붙는 핏보다 <strong>여유롭고 편안한 착용감</strong>을 선호하신다면<br>
+        추천 사이즈에서 <strong>한 치수 업(UP)하여 구매</strong>를 권장드립니다.
+      </div>
+    </div>
+
+    <!-- ZIP TIP -->
+    <div class="sw-zip-tip" id="sw-zip-tip">
+      <strong>착용 팁</strong> — 처음 입을 때 지퍼가 잘 안 올라가도 힘을 주어 올려 주세요. 입는 과정에서 제품이 사용자에 맞게 늘어나며, 두 번째 이후부터는 더 편하게 올라갑니다.
+    </div>
+
+    <!-- HOW TO -->
+    <div class="sw-howto" id="sw-howto">—</div>
+
+    <!-- RESET -->
+    <div class="sw-reset-wrap">
+      <button class="sw-reset" onclick="resetApp()">다시 입력하기</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const DB = {
+  boost: {
+    50:{chest:42,hem:36,len:53,wt:600},
+    60:{chest:45,hem:38,len:56,wt:656},
+    70:{chest:48,hem:41,len:60,wt:780},
+    80:{chest:49,hem:42,len:62,wt:800},
+    90:{chest:50,hem:43,len:64,wt:870},
+    100:{chest:52,hem:44,len:65,wt:900},
+    110:{chest:54,hem:47,len:66,wt:1000},
+    120:{chest:57,hem:50,len:67,wt:1050}
+  },
+  active: {
+    50:{chest:40,hem:33,len:53,wt:465},
+    60:{chest:42,hem:34,len:55,wt:483},
+    70:{chest:45,hem:35,len:60,wt:590},
+    80:{chest:47,hem:39,len:62,wt:593},
+    90:{chest:48,hem:40,len:63,wt:606},
+    100:{chest:50,hem:41,len:64,wt:700},
+    110:{chest:51,hem:42,len:65,wt:758},
+    120:{chest:55,hem:48,len:66,wt:806}
+  },
+  pro: {
+    50:{chest:40,hem:33,len:53,wt:580},
+    60:{chest:42,hem:34,len:55,wt:612},
+    70:{chest:45,hem:35,len:60,wt:736},
+    80:{chest:47,hem:39,len:62,wt:800},
+    90:{chest:48,hem:40,len:63,wt:840},
+    100:{chest:50,hem:41,len:64,wt:870},
+    110:{chest:51,hem:42,len:65,wt:926},
+    120:{chest:55,hem:48,len:66,wt:967}
+  }
+};
+
+const META = {
+  boost: {
+    label: 'BOOST · 겁쟁이 복어 추천',
+    tip: '🐡 부력이 가장 높아 물이 무서운 분도 안심하고 즐길 수 있습니다. 안전버클로 워터파크·카약·패들보드에 최적이며, 들숨 시 어깨 높이, 날숨 시 쇄골 높이까지 수면을 유지해 든든하게 지켜드립니다.'
+  },
+  active: {
+    label: 'ACTIVE · 신난 돌고래 추천',
+    tip: '🐬 중간 부력으로 활동성과 안전의 균형이 뛰어납니다. 웨이크보드·수상스키·제트스키 활동에 권장되며, 격한 움직임에도 자연스럽게 따라옵니다. 들숨 시 쇄골, 날숨 시 턱 높이를 유지합니다.'
+  },
+  pro: {
+    label: 'PRO · 무적 상어 추천',
+    tip: '🦈 낮은 부력으로 몸에 밀착된 핏이 최고의 퍼포먼스를 만듭니다. 수상스포츠 매니아·전문가에게 적합하며, 들숨 시 목 중간, 날숨 시 인중 높이까지 유지합니다. 물이 내 집인 분들을 위한 선택!'
+  }
+};
+
+const USE_MODEL = { park: 'boost', wake: 'active', pro: 'pro' };
+const SIZES = [50, 60, 70, 80, 90, 100, 110, 120];
+
+// ── STATE ─────────────────────────────────────────────
+let st = { bt: 'slim', use: 'park', outdoor: false, model: 'boost', calcKg: 0 };
+
+// ── HANDLERS ──────────────────────────────────────────
+function selBT(el) {
+  document.querySelectorAll('.sw-bt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  st.bt = el.dataset.bt;
+}
+
+function selUse(el) {
+  document.querySelectorAll('.sw-use').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  st.use = el.dataset.use;
+}
+
+function toggleOutdoor() {
+  st.outdoor = !st.outdoor;
+  const t = document.getElementById('sw-outdoor-toggle');
+  t.classList.toggle('on', st.outdoor);
+}
+
+function calcKg(w) {
+  const adj = { slim: 0, normal: 5, muscular: 10 }[st.bt];
+  const raw = w + adj + (st.outdoor ? 10 : 0);
+  return SIZES.find(s => raw <= s) || 120;
+}
+
+function recommend() {
+  const w = parseFloat(document.getElementById('sw-weight').value);
+  if (!w || w < 30 || w > 150) {
+    alert('몸무게를 30–150kg 사이로 입력해 주세요.');
+    return;
+  }
+
+  st.calcKg = calcKg(w);
+  st.model = USE_MODEL[st.use];
+
+  // steps
+  ['step1','step2','step3'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('active');
+    el.classList.add('done');
+    el.querySelector('.sw-step-num').textContent = '✓';
+  });
+  document.getElementById('step4').classList.add('active');
+
+  // show result
+  const res = document.getElementById('sw-result');
+  res.style.display = 'block';
+  res.classList.add('visible');
+
+  // set tabs
+  const tabs = document.querySelectorAll('.sw-mtab');
+  tabs.forEach(t => {
+    t.classList.remove('active', 'rec');
+    const old = t.querySelector('.sw-mt-badge');
+    if (old) old.remove();
+    if (t.dataset.m === st.model) {
+      t.classList.add('rec');
+      const b = document.createElement('div');
+      b.className = 'sw-mt-badge';
+      b.textContent = '추천';
+      t.appendChild(b);
+    }
+  });
+
+  switchModel(st.model);
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchModel(m) {
+  st.model = m;
+  const data = DB[m][st.calcKg];
+  const meta = META[m];
+  const w = parseFloat(document.getElementById('sw-weight').value) || 0;
+
+  // tabs
+  document.querySelectorAll('.sw-mtab').forEach(t => {
+    t.classList.toggle('active', t.dataset.m === m);
+  });
+
+  // hero
+  document.getElementById('sh-label').textContent = meta.label;
+  document.getElementById('sh-kg').innerHTML = st.calcKg + '<span>kg</span>';
+
+  const btLabel = { slim: '마른 체형', normal: '표준 체형', muscular: '비만/상체발달' }[st.bt];
+  const btAdj   = { slim: 0, normal: 5, muscular: 10 }[st.bt];
+  const outAdj  = st.outdoor ? 10 : 0;
+  document.getElementById('sh-sub').textContent = btLabel + (st.outdoor ? ' + 물 밖 사용' : '');
+
+  let calcHtml = `${w}kg`;
+  if (btAdj > 0) calcHtml += ` + ${btAdj}kg`;
+  if (outAdj > 0) calcHtml += ` + ${outAdj}kg`;
+  calcHtml += ` = ${w + btAdj + outAdj}kg<br>→ <strong>${st.calcKg}kg 사이즈</strong>`;
+  document.getElementById('sh-calc').innerHTML = calcHtml;
+
+  // specs
+  document.getElementById('sp-chest').textContent = data.chest;
+  document.getElementById('sp-hem').textContent   = data.hem;
+  document.getElementById('sp-len').textContent   = data.len;
+  document.getElementById('sp-wt').textContent    = data.wt;
+
+  // buoyancy highlight
+  ['boost','active','pro'].forEach(k => {
+    document.getElementById('buoy-' + k).classList.toggle('current', k === m);
+  });
+
+  // tips
+  document.getElementById('sw-model-tip').textContent = meta.tip;
+  document.getElementById('sw-zip-tip').style.display = (m !== 'pro') ? 'block' : 'none';
+
+  // upsize
+  const curIdx = SIZES.indexOf(st.calcKg);
+  const nextKg = curIdx < SIZES.length - 1 ? SIZES[curIdx + 1] : null;
+  const upsizeEl = document.getElementById('sw-upsize-body');
+  if (nextKg) {
+    upsizeEl.innerHTML = `딱 붙는 핏보다 <strong>여유롭고 편안한 착용감</strong>을 선호하신다면<br>추천 사이즈 <strong>${st.calcKg}kg</strong>에서 <strong>한 치수 업(UP)한 ${nextKg}kg 사이즈</strong>로 구매를 권장드립니다.`;
+  } else {
+    upsizeEl.innerHTML = `추천 사이즈 <strong>${st.calcKg}kg</strong>이 현재 최대 사이즈입니다. 착용 후 여유가 필요하시면 고객센터로 문의해 주세요.`;
+  }
+
+  let howto = `📐 계산 과정: 실제 몸무게 <strong>${w}kg</strong>`;
+  if (btAdj) howto += ` + 체형 보정 <strong>+${btAdj}kg</strong>`;
+  if (outAdj) howto += ` + 물 밖 사용 <strong>+${outAdj}kg</strong>`;
+  howto += ` = 기준 무게 <strong>${w + btAdj + outAdj}kg</strong> → 올림 처리 → <strong>${st.calcKg}kg 사이즈 선택</strong>`;
+  document.getElementById('sw-howto').innerHTML = howto;
+}
+
+function resetApp() {
+  document.getElementById('sw-result').style.display = 'none';
+  document.getElementById('sw-result').classList.remove('visible');
+  document.getElementById('sw-weight').value = '';
+  document.getElementById('sw-height').value = '';
+
+  ['step2','step3','step4'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    el.querySelector('.sw-step-num').textContent = id.replace('step','');
+  });
+  document.getElementById('step1').classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
